@@ -5,10 +5,8 @@ import natacaoInfantil from '../assets/img/modalidades/natacao-infantil.jpg';
 import natacaoAdulto from '../assets/img/modalidades/natacao-adulto.jpg';
 import hidroginastica from '../assets/img/modalidades/hidroginastica.jpg';
 import musculacao from '../assets/img/modalidades/musculacao.jpg';
-import bikeIndoor from '../assets/img/modalidades/bike-indoor.jpg';
 import pilates from '../assets/img/modalidades/pilates.jpg';
 import danca from '../assets/img/modalidades/danca.jpg';
-import jump from '../assets/img/modalidades/jump.jpg';
 import condicionamento from '../assets/img/modalidades/condicionamento.jpg';
 import funcionalKids from '../assets/img/modalidades/funcional-kids.jpg';
 import ginastica from '../assets/img/modalidades/ginastica.jpg';
@@ -33,41 +31,49 @@ export type Modalidade = Conteudo & {
 
 const DIF = {
   aguaKids: [
-    'Metodologia Gustavo Borges',
+    'Metodologia Aquativa',
     'Piscina infantil exclusiva, separada da piscina dos adultos',
     'Número limitado de crianças por professor',
     'Avaliação periódica do nível dos alunos',
-    'Vestiário infantil',
+    '3 vestiários com duchas aquecidas',
     'Estacionamento com manobrista',
   ],
   aguaAdulto: [
     'Piscinas aquecidas o ano inteiro',
-    '2 professores por piscina',
+    'Profissionais qualificados',
     'Avaliação periódica do nível dos alunos',
-    'Duchas aquecidas',
-    'Vestiários adultos com mais de 50 armários',
+    '3 vestiários com duchas aquecidas',
     'Estacionamento com manobrista',
   ],
   academia: [
     'Atendimento personalizado, com poucos alunos por professor',
+    'Sala de musculação e pilates climatizada',
     'Sala de ginástica com diversas opções de aulas',
-    'Duchas aquecidas',
-    'Vestiários adultos com mais de 50 armários',
+    '3 vestiários com duchas aquecidas',
     'Estacionamento com manobrista',
   ],
   kids: [
     'Número limitado de crianças por professor',
-    'Vestiário infantil',
-    'Duchas aquecidas',
+    'Profissionais qualificados',
+    '3 vestiários com duchas aquecidas',
     'Estacionamento com manobrista',
   ],
 };
 
 const meta: Omit<Modalidade, keyof Conteudo>[] = [
   {
-    slug: 'natacao-bebe-infantil',
-    nome: 'Natação Bebê e Infantil',
-    resumo: 'Da adaptação ao meio líquido aos quatro estilos, com a Metodologia Gustavo Borges.',
+    slug: 'natacao-bebe',
+    nome: 'Natação Bebê',
+    resumo: 'Adaptação ao meio líquido com acompanhante, para bebês de 6 a 48 meses.',
+    categorias: ['agua', 'kids'],
+    // Sem foto de bebê no site antigo: usa a da natação infantil até a academia mandar uma.
+    imagem: natacaoInfantil,
+    diferenciais: DIF.aguaKids,
+  },
+  {
+    slug: 'natacao-infantil',
+    nome: 'Natação Infantil',
+    resumo: 'Da adaptação ao meio líquido aos quatro estilos, com a Metodologia Aquativa.',
     categorias: ['agua', 'kids'],
     imagem: natacaoInfantil,
     diferenciais: DIF.aguaKids,
@@ -97,20 +103,12 @@ const meta: Omit<Modalidade, keyof Conteudo>[] = [
     diferenciais: DIF.academia,
   },
   {
-    slug: 'bike-indoor',
-    nome: 'Bike Indoor',
-    resumo: 'Pedalada em grupo ao ritmo de músicas motivacionais.',
-    categorias: ['academia'],
-    imagem: bikeIndoor,
-    diferenciais: DIF.academia,
-  },
-  {
     slug: 'pilates',
-    nome: 'Pilates',
+    nome: 'Pilates de Studio',
     resumo: '3 alunos por aula, em ambiente climatizado.',
     categorias: ['academia'],
     imagem: pilates,
-    diferenciais: ['3 alunos por aula, maximizando resultados', 'Ambiente climatizado', ...DIF.academia.slice(2)],
+    diferenciais: ['3 alunos por aula, maximizando resultados', 'Studio climatizado', 'Profissionais qualificados', ...DIF.academia.slice(3)],
   },
   {
     slug: 'dancas',
@@ -118,14 +116,6 @@ const meta: Omit<Modalidade, keyof Conteudo>[] = [
     resumo: 'Exercício que vira diversão: até 700 kcal por hora.',
     categorias: ['academia'],
     imagem: danca,
-    diferenciais: DIF.academia,
-  },
-  {
-    slug: 'jump',
-    nome: 'Jump',
-    resumo: 'Mini cama elástica, aula animada e alto gasto calórico.',
-    categorias: ['academia'],
-    imagem: jump,
     diferenciais: DIF.academia,
   },
   {
