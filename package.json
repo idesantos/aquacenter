@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "pacote": "rm -rf dist aquacenter-site.zip && SITE_URL=https://aquacentervilaguilherme.com.br BASE_PATH=/ STAGING=false astro build && cd dist && zip -qr ../aquacenter-site.zip . -x .DS_Store"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

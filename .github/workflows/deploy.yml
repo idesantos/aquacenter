@@ -1,8 +1,5 @@
-name: Publicar site
+name: Publicar no GitHub Pages
 
-# Cada push na main publica:
-#  - produção na Hostinger (aquacentervilaguilherme.com.br), por FTP;
-#  - versão de teste no GitHub Pages (idesantos.github.io/aquacenter, com noindex).
 on:
   push:
     branches: [main]
@@ -14,45 +11,11 @@ permissions:
   id-token: write
 
 concurrency:
-  group: publicar
-  cancel-in-progress: false
+  group: pages
+  cancel-in-progress: true
 
 jobs:
-  hostinger:
-    runs-on: ubuntu-latest
-    environment:
-      name: producao
-      url: https://aquacentervilaguilherme.com.br/
-    env:
-      FTP_SERVER: ${{ secrets.FTP_SERVER }}
-    steps:
-      - name: Conferir credenciais de FTP
-        if: env.FTP_SERVER == ''
-        run: |
-          echo "::error::Faltam os secrets FTP_SERVER, FTP_USERNAME e FTP_PASSWORD no repositório."
-          exit 1
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-        env:
-          SITE_URL: https://aquacentervilaguilherme.com.br
-          BASE_PATH: /
-          STAGING: 'false'
-      - name: Enviar para a Hostinger
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
-          server-dir: ${{ vars.FTP_DIR || './' }}
-          local-dir: ./dist/
-
-  pages-build:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -66,8 +29,8 @@ jobs:
         with:
           path: dist
 
-  pages-deploy:
-    needs: pages-build
+  deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
