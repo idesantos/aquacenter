@@ -3,10 +3,9 @@
 export const site = {
   nome: 'Aquacenter Vila Guilherme',
   nomeCurto: 'Aquacenter',
-  desde: 1991,
   slogan: 'Uma academia para toda a família',
   descricao:
-    'A Aquacenter atua no ramo esportivo desde 1991, atendendo ao público de todas as idades, com profissionais qualificados e atendimento personalizado. Nossas piscinas são aquecidas o ano inteiro e em ambiente amplo garantindo conforto para os nossos alunos.',
+    'Temos 2 piscinas aquecidas, metodologia própria validada há mais de 20 anos no mercado, sala de musculação e pilates climatizada e aulas de ginástica coletiva.',
   endereco: {
     rua: 'Av. Angelina, 755',
     bairro: 'Vila Guilherme',
@@ -18,7 +17,7 @@ export const site = {
   },
   telefone: { exibicao: '(11) 2901-1991', link: 'tel:+551129011991' },
   whatsapp: { exibicao: '(11) 91105-8824', numero: '5511911058824' },
-  email: 'contato@aquacentervilaguilherme.com.br',
+  email: 'aquacenter.vilaguilherme@gmail.com',
   instagram: 'https://www.instagram.com/aquacentervilaguilherme/',
   facebook: 'https://www.facebook.com/aquacentervilaguilherme',
   mapsRota:
@@ -48,27 +47,35 @@ export const funcionamento = {
 export const MSG_AULA_GRATIS =
   'Olá! Gostaria de mais informação sobre dias e horários disponíveis para minha aula grátis';
 
+export const MSG_INFO_ACADEMIA = 'Olá! Gostaria de mais informações da academia.';
+
 export function whatsappLink(mensagem: string = MSG_AULA_GRATIS) {
   return `https://api.whatsapp.com/send?phone=${site.whatsapp.numero}&text=${encodeURIComponent(mensagem)}`;
 }
 
 export const diferenciaisAcademia = [
-  'Know-how de mais de 30 anos no mercado',
-  'Estacionamento com manobrista',
-  'Metodologia Gustavo Borges',
+  'Metodologia Aquativa, própria e validada há mais de 20 anos',
+  'Profissionais qualificados em todas as modalidades',
+  'Duas piscinas aquecidas, uma para adultos e outra para crianças',
   'Espaço da piscina com pé-direito alto, proporcionando amplitude e conforto',
-  'Duas piscinas, uma para adultos e outra para crianças',
-  '2 professores por piscina',
-  'Vestiário infantil',
-  'Vestiários adultos com mais de 50 armários',
-  'Duchas aquecidas',
+  'Sala de musculação e pilates climatizada',
+  'Aulas de ginástica coletiva',
+  '3 vestiários com duchas aquecidas',
+  'Estacionamento com manobrista',
 ];
 
 export const sobre = {
   titulo: 'Uma academia para toda a família!',
+  lead: 'Na água ou fora dela, a Aquacenter tem aula para cada fase da vida, com atendimento personalizado e profissionais qualificados.',
   paragrafos: [
-    'A Aquacenter atua no ramo esportivo desde 1991, atendendo ao público de todas as idades, com profissionais qualificados e atendimento personalizado. Nossas piscinas são aquecidas o ano inteiro e em ambiente amplo garantindo conforto para os nossos alunos. Temos vestiários masculino, feminino e infantil.',
-    'Nossa sala de musculação é pensada para atendimento personalizado, trabalhamos com poucos alunos por professor e também temos uma sala de ginástica com diversas opções de aulas.',
+    'Temos 2 piscinas aquecidas o ano inteiro, uma para adultos e outra só para crianças, num espaço amplo e de pé-direito alto. Na natação, seguimos a Metodologia Aquativa, uma metodologia própria validada há mais de 20 anos no mercado.',
+    'Fora da piscina, a sala de musculação e pilates é climatizada e pensada para o atendimento personalizado, com poucos alunos por professor. Na sala de ginástica, as aulas coletivas oferecem diversas opções para quem gosta de treinar em grupo. E, para o pós-treino, são 3 vestiários com duchas aquecidas.',
+  ],
+  estrutura: [
+    { icone: 'thermo', titulo: '2 piscinas aquecidas', texto: 'Piscina adulta e piscina infantil separadas, aquecidas o ano inteiro.', href: '/natacao-adulto/' },
+    { icone: 'medal', titulo: 'Metodologia Aquativa', texto: 'Metodologia própria de aprendizagem, validada há mais de 20 anos.', href: '/metodo/' },
+    { icone: 'users', titulo: 'Musculação e pilates', texto: 'Sala climatizada, com poucos alunos por professor.', href: '/musculacao/' },
+    { icone: 'wave', titulo: 'Ginástica coletiva', texto: 'Aulas em grupo na sala de ginástica, com várias opções.', href: '/ginastica-2/' },
   ],
   missao:
     'Oferecer o que há de melhor na prática e aprendizagem de esportes aquáticos, ou apenas para relaxamento e diversão.',
@@ -86,9 +93,3 @@ export const planos = [
   { nome: 'Natação infantil', destaque: '2x na semana', publico: 'Infantil' },
   { nome: 'Natação bebê', destaque: 'Horários livres', publico: 'Bebê' },
 ];
-
-export const convenios = {
-  texto:
-    'Oferecemos descontos especiais para grupo de empresas, condomínios e colégios em alguns horários específicos. Transporte ida e volta com perua escolar credenciada. Forme seu grupo e seja um dos nossos parceiros.',
-  publicos: ['Empresas', 'Condomínios', 'Colégios'],
-};

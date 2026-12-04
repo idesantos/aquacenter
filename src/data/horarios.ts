@@ -26,14 +26,14 @@ export const grades: Grade[] = [
     id: 'natacao-infantil',
     titulo: 'Natação infantil',
     publico: 'de 4 a 12 anos',
-    modalidades: ['natacao-bebe-infantil'],
+    modalidades: ['natacao-infantil'],
     aulas: lista(['08:00', '08:45', '09:30', '10:15', '14:00', '14:45', '15:30', '16:15', '17:00', '17:45', '18:30', '19:15', '20:00']),
   },
   {
     id: 'bebes',
     titulo: 'Aulas para bebês',
     publico: '6 meses a 3 anos',
-    modalidades: ['natacao-bebe-infantil'],
+    modalidades: ['natacao-bebe'],
     aulas: [
       { hora: '11:00', turma: 'Bebê 1 e 2', dias: [2, 4, 6], diasTexto: '3ª, 5ª e sábado' },
       { hora: '16:15', turma: 'Bebê 1 e 2', dias: [2, 4], diasTexto: '3ª e 5ª' },
