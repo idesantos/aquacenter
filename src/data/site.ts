@@ -16,7 +16,12 @@ export const site = {
     lng: -46.5971434,
   },
   telefone: { exibicao: '(11) 2901-1991', link: 'tel:+551129011991' },
-  whatsapp: { exibicao: '(11) 91105-8824', numero: '5511911058824' },
+  // rastreio: link curto do SGA (pedido do Ide em 16/12/2026) — conta o clique e manda pro WhatsApp.
+  whatsapp: {
+    exibicao: '(11) 91105-8824',
+    numero: '5511911058824',
+    rastreio: 'https://sga.simbium.com/r/Mi2CMMmj',
+  },
   email: 'aquacenter.vilaguilherme@gmail.com',
   instagram: 'https://www.instagram.com/aquacentervilaguilherme/',
   facebook: 'https://www.facebook.com/aquacentervilaguilherme',
@@ -44,13 +49,14 @@ export const funcionamento = {
   } as Record<number, [number, number] | null>,
 };
 
-export const MSG_AULA_GRATIS =
-  'Olá! Gostaria de mais informação sobre dias e horários disponíveis para minha aula grátis';
+// Todo botão de WhatsApp passa pelo link de rastreio do SGA.
+export function whatsappLink() {
+  return site.whatsapp.rastreio;
+}
 
-export const MSG_INFO_ACADEMIA = 'Olá! Gostaria de mais informações da academia.';
-
-export function whatsappLink(mensagem: string = MSG_AULA_GRATIS) {
-  return `https://api.whatsapp.com/send?phone=${site.whatsapp.numero}&text=${encodeURIComponent(mensagem)}`;
+// Só o formulário do contato abre o WhatsApp direto, para levar o que a pessoa preencheu.
+export function whatsappComTexto(texto: string) {
+  return `https://api.whatsapp.com/send?phone=${site.whatsapp.numero}&text=${encodeURIComponent(texto)}`;
 }
 
 export const diferenciaisAcademia = [
