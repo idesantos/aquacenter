@@ -49,12 +49,12 @@ rsync -rz --checksum $ENSAIO --itemize-changes -e "$SSH" --exclude .DS_Store --e
 [ -n "$ENSAIO" ] && { echo "Ensaio concluído: nada foi publicado."; exit 0; }
 
 echo "→ conferindo o site"
-for i in 1 2 3 4 5 6; do
+for i in {1..18}; do
   if curl -s -m 20 "$SITE/?v=$(date +%s)" | grep -q "$CSS"; then
     echo "No ar em $SITE (commit $(git rev-parse --short HEAD))"
     exit 0
   fi
-  sleep 5
+  sleep 10
 done
 echo "Os arquivos subiram, mas $SITE ainda não mostra $CSS (pode ser cache da Hostinger)." >&2
 exit 2
